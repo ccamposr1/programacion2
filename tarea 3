@@ -1,0 +1,151 @@
+calculo de edades 
+
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class Main {
+
+    public static double calcularPromedio(double[] notas) {
+        double suma = 0;
+        for (double nota : notas) {
+            suma += nota;
+        }
+        return suma / notas.length;
+    }
+
+    public static char obtenerLiteral(double promedio) {
+        if (promedio >= 90 && promedio <= 100) {
+            return 'A';
+        } else if (promedio >= 80) {
+            return 'B';
+        } else if (promedio >= 70) {
+            return 'C';
+        } else if (promedio >= 60) {
+            return 'D';
+        } else {
+            return 'F';
+        }
+    }
+
+    public static boolean estaAprobado(char literal) {
+        return literal == 'A' || literal == 'B' || literal == 'C';
+    }
+
+    public static void mostrarResultado(String nombre, double[] notas) {
+        double promedio = calcularPromedio(notas);
+        char literal = obtenerLiteral(promedio);
+        boolean aprobado = estaAprobado(literal);
+
+        System.out.println("Estudiante: " + nombre);
+        System.out.println("Notas: " + Arrays.toString(notas));
+        System.out.printf("Promedio: %.2f\n", promedio);
+        System.out.println("Literal: " + literal);
+        System.out.println("Resultado: " + (aprobado ? "Aprobado ✅" : "Reprobado ❌"));
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Ingrese el nombre del estudiante: ");
+        String nombre = scanner.nextLine();
+
+        System.out.print("¿Cuántas notas desea ingresar? ");
+        int cantidad = scanner.nextInt();
+
+        double[] notas = new double[cantidad];
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Ingrese la nota #" + (i + 1) + ": ");
+            notas[i] = scanner.nextDouble();
+        }
+
+        mostrarResultado(nombre, notas);
+
+        scanner.close();
+    }
+}
+
+
+simulacion de cajero 
+
+import java.util.Scanner;
+
+public class Main {  // aquí cambias de Cajero a Main
+
+    public static void mostrarMenu() {
+        System.out.println("\n1. Consultar saldo");
+        System.out.println("2. Depositar dinero");
+        System.out.println("3. Retirar dinero");
+        System.out.println("4. Salir\n");
+    }
+
+    public static void consultarSaldo(double saldo) {
+        System.out.printf("Su saldo actual es: Q%.2f\n", saldo);
+    }
+
+    public static void depositarDinero(double[] saldo) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Ingrese el monto a depositar: Q");
+        double monto = scanner.nextDouble();
+        if (monto > 0) {
+            saldo[0] += monto;
+            System.out.printf("Depósito exitoso. Nuevo saldo: Q%.2f\n", saldo[0]);
+        } else {
+            System.out.println("Monto inválido. Debe ser mayor a cero.");
+        }
+    }
+
+    public static void retirarDinero(double[] saldo) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Ingrese el monto a retirar: Q");
+        double monto = scanner.nextDouble();
+        if (monto <= 0) {
+            System.out.println("Monto inválido. Debe ser mayor a cero.");
+        } else if (monto > saldo[0]) {
+            System.out.println("Saldo insuficiente para realizar el retiro.");
+        } else {
+            saldo[0] -= monto;
+            System.out.printf("Retiro exitoso. Nuevo saldo: Q%.2f\n", saldo[0]);
+        }
+    }
+
+    public static void iniciarSesion() {
+        Scanner scanner = new Scanner(System.in);
+        double[] saldo = {1500.00};
+
+        System.out.println("Bienvenido al Cajero Automático");
+
+        int opcion;  // sin inicializar para evitar warning
+
+        do {
+            mostrarMenu();
+            System.out.print("Opción: ");
+            opcion = scanner.nextInt();
+
+            switch (opcion) {
+                case 1:
+                    consultarSaldo(saldo[0]);
+                    break;
+                case 2:
+                    depositarDinero(saldo);
+                    break;
+                case 3:
+                    retirarDinero(saldo);
+                    break;
+                case 4:
+                    System.out.println("Gracias por usar el cajero. ¡Hasta luego!");
+                    break;
+                default:
+                    System.out.println("Opción inválida, por favor intente de nuevo.");
+            }
+
+        } while (opcion != 4);
+
+        scanner.close();
+    }
+
+    public static void main(String[] args) {
+        iniciarSesion();
+    }
+}
+cajer
